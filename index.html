@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07142B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ملفات الدول">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ملفات الدول</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep:#07142B; --navy:#0B1F44; --navy-light:#14305F; --panel:#102850;
+    --gold:#C9A54C; --gold-light:#E6CC85; --text:#F2F4F8; --dim:#A9B4C8; --red:#B3261E; --ok:#5FB47A;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--navy-deep); color:var(--text); }
+  body { font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; font-size:16px; line-height:1.65; }
+  button,input { font:inherit; color:inherit; }
+  [hidden] { display:none !important; }
+
+  header { position:sticky; top:0; z-index:10; background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);
+    border-bottom:1px solid var(--gold); padding:calc(8px + env(safe-area-inset-top)) 12px 8px; display:flex; align-items:center; gap:10px; }
+  header img.logo { width:40px; height:40px; border-radius:10px; object-fit:contain; background:#fff1; border:1px solid var(--gold); }
+  header .titles { flex:1; min-width:0; }
+  header h1 { margin:0; font-size:18px; font-weight:800; color:var(--gold-light); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header .sub { font-size:12px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hbtn { background:transparent; border:1px solid var(--gold); border-radius:10px; min-width:40px; height:36px; padding:0 10px; cursor:pointer; font-size:14px; color:var(--gold-light); }
+
+  main { padding:12px 12px calc(28px + env(safe-area-inset-bottom)); max-width:780px; margin:0 auto; }
+  h2 { font-size:18px; margin:18px 4px 8px; color:var(--gold-light); font-weight:800; }
+  .note { color:var(--dim); font-size:13px; margin:4px 4px 10px; }
+
+  /* القفل */
+  #lock { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; }
+  #lock img { width:110px; height:110px; object-fit:contain; margin-bottom:10px; }
+  #lock h1 { color:var(--gold-light); font-size:22px; margin:4px 0 2px; }
+  #lock .sub { color:var(--dim); font-size:14px; margin-bottom:22px; }
+  #lock form { width:100%; max-width:340px; }
+  #lock input[type=password] { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--gold); background:var(--panel); text-align:center; font-size:17px; outline:none; }
+  #lock .row { display:flex; align-items:center; justify-content:center; gap:8px; margin:12px 0; color:var(--dim); font-size:14px; }
+  .btn { width:100%; padding:11px; border-radius:12px; border:0; background:var(--gold); color:var(--navy-deep); font-weight:800; font-size:16px; cursor:pointer; }
+  .btn:disabled { opacity:.6; }
+  #lockMsg { min-height:24px; margin-top:10px; font-size:14px; color:#F2A49E; }
+
+  /* القائمة */
+  .search { width:100%; padding:11px 14px; border-radius:12px; border:1px solid rgba(201,165,76,.6); background:var(--panel); outline:none; font-size:16px; }
+  .chips { display:flex; gap:6px; overflow-x:auto; padding:10px 0 4px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; border:1px solid rgba(201,165,76,.55); background:transparent; color:var(--gold-light); border-radius:999px; padding:4px 13px; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .chip.on { background:var(--gold); color:var(--navy-deep); font-weight:700; }
+  .item { display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid rgba(201,165,76,.3); border-radius:14px; padding:9px 12px; margin-bottom:8px; cursor:pointer; }
+  .item:active { background:var(--navy-light); }
+  .flag { width:52px; height:36px; border-radius:6px; object-fit:contain; background:var(--navy-light); flex:none; border:1px solid #ffffff22; }
+  .flag.org { object-fit:contain; background:#fff; padding:2px; }
+  .item .nm { font-weight:700; font-size:16px; line-height:1.4; }
+  .item .cap { color:var(--dim); font-size:12.5px; }
+  .item .grow { flex:1; min-width:0; }
+  .lvl { display:inline-flex; gap:3px; vertical-align:middle; }
+  .lvl i { width:7px; height:7px; border-radius:50%; background:#ffffff26; display:inline-block; }
+  .lvl i.on { background:var(--gold); }
+  .count { color:var(--dim); font-size:13px; margin:6px 4px; }
+
+  /* ملف الدولة */
+  .tabs { position:sticky; top:calc(57px + env(safe-area-inset-top)); z-index:9; background:var(--navy-deep); display:flex; gap:6px; overflow-x:auto; padding:8px 0; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .card { background:var(--panel); border:1px solid rgba(201,165,76,.35); border-radius:14px; padding:12px 14px; margin-bottom:10px; }
+  .card h3 { margin:0 0 6px; font-size:16.5px; font-weight:800; color:var(--gold-light); }
+  .label { color:var(--gold); font-weight:700; font-size:13.5px; margin-top:8px; }
+  .para { white-space:pre-line; font-size:15px; color:#E3E8F0; }
+  .facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .fact { background:var(--navy); border-radius:10px; padding:7px 10px; }
+  .fact .k { color:var(--gold); font-size:12px; font-weight:700; }
+  .fact .v { font-size:14px; }
+  .fact.wide { grid-column:1 / -1; }
+  /* الصور تُعرض كاملة بلا قص؛ والضغط عليها يفتحها بملء الشاشة */
+  .simg { width:100%; height:auto; max-height:70vh; object-fit:contain; border-radius:10px; margin:2px 0 8px; display:block; background:var(--navy); cursor:zoom-in; }
+  #viewer { position:fixed; inset:0; z-index:50; background:rgba(3,8,20,.96); display:flex; align-items:center; justify-content:center; overflow:auto; touch-action:pinch-zoom; }
+  #viewer img { width:100%; height:auto; max-height:100%; object-fit:contain; }
+  #viewer button { position:fixed; top:calc(10px + env(safe-area-inset-top)); left:12px; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold-light); font-size:22px; line-height:1; cursor:pointer; }
+  ul.points { margin:4px 0; padding-inline-start:20px; }
+  ul.points li { margin-bottom:5px; font-size:15px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; border-radius:999px; padding:1px 10px; background:var(--navy-light); color:var(--gold-light); border:1px solid rgba(201,165,76,.5); }
+  .badge.ok { background:var(--ok); color:#06210F; border-color:var(--ok); }
+  .badge.wip { background:#E0A43A; color:#2A1A00; border-color:#E0A43A; }
+  .agr { border-top:1px dashed rgba(201,165,76,.3); padding:8px 0; }
+  .agr:first-of-type { border-top:0; }
+  .agr .t { font-weight:700; font-size:15px; }
+  .agr .m { color:var(--dim); font-size:13px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .bio { display:flex; gap:12px; align-items:flex-start; }
+  .bio img { width:84px; height:104px; object-fit:contain; border-radius:10px; flex:none; background:var(--navy); border:1px solid #ffffff22; cursor:zoom-in; }
+  .bio .ph { width:76px; height:92px; border-radius:10px; flex:none; background:var(--navy-light); display:flex; align-items:center; justify-content:center; font-size:30px; color:var(--gold); }
+  .bio .nm { font-weight:800; font-size:16px; line-height:1.4; }
+  .bio .tt { color:var(--dim); font-size:13px; }
+  details.more { margin-top:8px; border-top:1px dashed rgba(201,165,76,.35); padding-top:6px; }
+  details.more summary { cursor:pointer; color:var(--gold); font-size:13.5px; font-weight:700; list-style:none; }
+  details.more summary::-webkit-details-marker { display:none; }
+  details.more summary::before { content:"▸ "; }
+  details.more[open] summary::before { content:"▾ "; }
+  .letter { background:#FBF8F0; color:#1B1B1B; border-radius:12px; padding:18px 16px; font-size:15.5px; line-height:1.9; }
+  .letter .s { text-align:center; font-weight:800; text-decoration:underline; margin:8px 0; }
+  .letter .sig { text-align:left; white-space:pre-line; font-weight:700; margin-top:16px; }
+  .empty { color:var(--dim); text-align:center; padding:30px 10px; }
+  .spin { text-align:center; color:var(--dim); padding:40px 0; }
+
+  /* تصدير PDF (عبر الطباعة/الحفظ بصيغة PDF في المتصفح) */
+  #print { display:none; }
+  @page { size:A4; margin:14mm 12mm; }
+  @media print {
+    html, body { background:#fff !important; color:#111 !important; }
+    body { font-size:12.5pt; line-height:1.7; }
+    #lock, #app { display:none !important; }
+    #print { display:block; }
+    #print * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    #print .cover { text-align:center; padding-top:30mm; page-break-after:always; }
+    #print .cover .logo { width:42mm; height:42mm; object-fit:contain; }
+    #print .cover .org { font-size:14pt; font-weight:700; color:#0B1F44; margin-top:4mm; }
+    #print .cover h1 { font-size:30pt; color:#0B1F44; margin:14mm 0 6mm; }
+    #print .cover .flag { width:45mm; height:auto; max-height:34mm; object-fit:contain; background:none !important; border:1px solid #ccc; border-radius:3px; padding:0; }
+    #print .cover .date { margin-top:10mm; font-size:13pt; color:#555; }
+    #print .cover .line { width:60mm; height:2px; background:#C9A54C; margin:8mm auto; }
+    #print h2.part { font-size:18pt; color:#0B1F44; border-bottom:2px solid #C9A54C; padding-bottom:2mm; margin:0 0 5mm; page-break-before:always; }
+    #print h2.part.first { page-break-before:auto; }
+    #print .card { background:#fff !important; border:1px solid #d9cfb4 !important; border-radius:6px; padding:3mm 4mm; margin-bottom:4mm; page-break-inside:avoid; }
+    #print .card h3 { color:#0B1F44 !important; font-size:13.5pt; }
+    #print .label { color:#8A6D1F !important; }
+    #print .para, #print ul.points li, #print .fact .v, #print .agr .t { color:#111 !important; }
+    #print .note, #print .bio .tt, #print .agr .m, #print .empty { color:#555 !important; }
+    #print .fact { background:#F6F2E7 !important; }
+    #print .fact .k { color:#8A6D1F !important; }
+    #print .badge { background:#F1E7CC !important; color:#5B4512 !important; border-color:#C9A54C !important; }
+    #print .badge.ok { background:#D7EFDD !important; color:#14522A !important; }
+    #print .badge.wip { background:#FBE7C2 !important; color:#6B4300 !important; }
+    #print .simg { width:auto; max-width:100%; max-height:95mm; margin:0 auto 3mm; object-fit:contain; background:none !important; }
+    #print .bio img, #print .bio .ph { width:28mm; height:34mm; object-fit:contain; background:none !important; }
+    #print #viewer { display:none !important; }
+    #print .bio .nm { color:#0B1F44; }
+    #print details.more summary { display:none; }
+    #print .lvl i { background:#ddd !important; } #print .lvl i.on { background:#C9A54C !important; }
+    #print .letter { border:1px solid #ddd; }
+    #print .foot { text-align:center; color:#777; font-size:9.5pt; margin-top:8mm; }
+  }
+</style>
+</head>
+<body>
+
+<section id="lock">
+  <img src="icon.png" alt="">
+  <h1>ملفات الدول والمنظمات</h1>
+  <div class="sub">مديرية التعاون الدولي — وزارة الداخلية</div>
+  <form id="lockForm" autocomplete="on">
+    <input type="text" name="username" value="moi" autocomplete="username" hidden>
+    <input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>
+    <label class="row"><input id="remember" type="checkbox" checked> تذكّرني على هذا الجهاز</label>
+    <button class="btn" id="go" type="submit">دخول</button>
+    <div id="lockMsg"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <button class="hbtn" id="back" hidden aria-label="رجوع">→</button>
+    <img class="logo" id="hlogo" src="icon.png" alt="">
+    <div class="titles"><h1 id="htitle">ملفات الدول والمنظمات</h1><div class="sub" id="hsub"></div></div>
+    <button class="hbtn" id="pdf" hidden title="تصدير ملف الدولة بصيغة PDF">PDF</button>
+    <button class="hbtn" id="logout" title="قفل">قفل</button>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="print"></div>
+
+<script>
+'use strict';
+const REGIONS = [['all','الكل'],['arab','الدول العربية'],['europe','أوروبا'],['asia','آسيا وأوقيانوسيا'],['americas','الأمريكتان'],['africa','أفريقيا'],['orgs','المنظمات']];
+const ROLE_ICON = {'رئيس الدولة':'👑','رئيس الوزراء':'🏛','وزير الداخلية':'🛡'};
+let KEY = null, META = null, INDEX = null;
+const cache = {};
+const state = { region:'all', q:'' };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const AR_DIGITS = (s) => String(s);
+
+async function deriveKey(pass) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name:'PBKDF2', salt:b64(META.salt), iterations:META.iter, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+}
+async function open(file) {
+  const r = await fetch('d/' + file + '?v=' + encodeURIComponent(META.updated), { cache:'no-cache' });
+  if (!r.ok) throw new Error('net');
+  const buf = new Uint8Array(await r.arrayBuffer());
+  const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:buf.slice(0,12) }, KEY, buf.slice(12));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const PAGE_VER = '6010951c3f';   // يُستبدل عند البناء ببصمة هذه الصفحة
+async function loadMeta() {
+  const r = await fetch('d/meta.json?t=' + Date.now(), { cache:'no-store' });
+  META = await r.json();
+  // إن كان المتصفح يعرض نسخة قديمة محفوظة من الصفحة: يُعاد فتحها بالنسخة الجديدة تلقائياً (مرة واحدة)
+  if (META.page && META.page !== PAGE_VER && new URLSearchParams(location.search).get('v') !== META.page) {
+    location.replace(location.pathname + '?v=' + META.page + location.hash);
+    await new Promise(() => {});
+  }
+}
+
+async function unlock(pass, remember) {
+  if (!META) await loadMeta();
+  KEY = await deriveKey(pass);
+  INDEX = await open('index.bin');            // يفشل إن كانت كلمة المرور خاطئة
+  try { remember ? localStorage.setItem('moi_pw', pass) : localStorage.removeItem('moi_pw'); } catch {}
+  $('#lock').hidden = true; $('#app').hidden = false;
+  route();
+}
+
+$('#lockForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const btn = $('#go'); btn.disabled = true; $('#lockMsg').textContent = 'جارٍ فتح الملفات…';
+  try { await unlock($('#pw').value, $('#remember').checked); $('#lockMsg').textContent = ''; }
+  catch (e) { $('#lockMsg').textContent = (e && e.message === 'net') ? 'تعذّر الاتصال. تحقّق من الإنترنت.' : 'كلمة المرور غير صحيحة.'; KEY = null; }
+  btn.disabled = false;
+});
+$('#logout').onclick = () => { try { localStorage.removeItem('moi_pw'); } catch {} location.hash = ''; location.reload(); };
+$('#back').onclick = () => { if (history.length > 1) history.back(); else location.hash = ''; };
+window.addEventListener('hashchange', route);
+
+function fmtDate(iso) {
+  try { return new Date(iso).toLocaleString('ar-IQ', { dateStyle:'medium', timeStyle:'short' }); } catch { return iso; }
+}
+function lvl(n) { if (!n) return ''; let s = '<span class="lvl" title="مستوى التعاون ' + n + ' من 4">'; for (let i = 1; i <= 4; i++) s += '<i class="' + (i <= n ? 'on' : '') + '"></i>'; return s + '</span>'; }
+
+function route() {
+  if (!KEY) return;
+  const m = location.hash.match(/^#\/(\d+)(?:\/(\w+))?/);
+  if (m) showEntity(+m[1], m[2] || 'over'); else showList();
+}
+
+// ---------------- القائمة ----------------
+function showList() {
+  $('#back').hidden = true; $('#pdf').hidden = true; CURRENT = null; $('#hlogo').src = 'icon.png'; $('#hlogo').className = 'logo';
+  $('#htitle').textContent = 'ملفات الدول والمنظمات';
+  $('#hsub').textContent = 'آخر تحديث: ' + fmtDate(INDEX.updated);
+  const main = $('#main');
+  main.innerHTML = '<input class="search" id="q" type="search" placeholder="ابحث عن دولة أو منظمة أو عاصمة…" value="' + esc(state.q) + '">' +
+    '<div class="chips" id="chips">' + REGIONS.map(([k, l]) => '<button class="chip' + (state.region === k ? ' on' : '') + '" data-r="' + k + '">' + l + '</button>').join('') + '</div>' +
+    '<div class="count" id="count"></div><div id="list"></div>';
+  $('#q').addEventListener('input', (e) => { state.q = e.target.value; drawList(); });
+  $('#chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; state.region = b.dataset.r; document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); drawList(); });
+  drawList();
+  window.scrollTo(0, state.scroll || 0);
+}
+function norm(s) { return String(s || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ً-ْ]/g, '').toLowerCase(); }
+function drawList() {
+  const q = norm(state.q.trim());
+  const items = INDEX.items.filter(i => (state.region === 'all' || i.region === state.region) && (!q || norm(i.name).includes(q) || norm(i.capital).includes(q)));
+  $('#count').textContent = items.length + ' ملفاً';
+  $('#list').innerHTML = items.length ? items.map(i =>
+    '<div class="item" data-id="' + i.id + '">' +
+      (i.thumb ? '<img class="flag' + (i.region === 'orgs' ? ' org' : '') + '" src="' + i.thumb + '" alt="">' : '<div class="flag"></div>') +
+      '<div class="grow"><div class="nm">' + esc(i.name) + '</div><div class="cap">' + esc(i.capital) + '</div></div>' + lvl(i.level) +
+    '</div>').join('') : '<div class="empty">لا توجد نتائج.</div>';
+  $('#list').onclick = (e) => { const it = e.target.closest('.item'); if (!it) return; state.scroll = window.scrollY; location.hash = '#/' + it.dataset.id; };
+}
+
+// ---------------- ملف الدولة ----------------
+const TABS = [['over','نظرة عامة'],['people','الشخصيات'],['iraq','العلاقة مع العراق'],['meet','ملف اللقاء'],['brief','الإحاطة']];
+async function showEntity(id, tab) {
+  const meta = INDEX.items.find(i => i.id === id);
+  $('#back').hidden = false; $('#pdf').hidden = true; CURRENT = null;
+  $('#htitle').textContent = meta ? meta.name : '';
+  $('#hsub').textContent = meta && meta.capital ? meta.capital : '';
+  if (meta && meta.thumb) { $('#hlogo').src = meta.thumb; $('#hlogo').className = 'logo'; }
+  const main = $('#main');
+  if (!cache[id]) {
+    main.innerHTML = '<div class="spin">جارٍ تحميل الملف…</div>';
+    try { cache[id] = await open(id + '.bin'); } catch { main.innerHTML = '<div class="empty">تعذّر تحميل الملف. تحقّق من الإنترنت.</div>'; return; }
+  }
+  const e = cache[id];
+  if (!location.hash.startsWith('#/' + id)) return;
+  CURRENT = e; $('#pdf').hidden = false;
+  const tabs = TABS.filter(([k]) => k !== 'brief' || e.ihata);
+  main.innerHTML = '<div class="tabs">' + tabs.map(([k, l]) => '<button class="chip' + (k === tab ? ' on' : '') + '" data-t="' + k + '">' + l + '</button>').join('') + '</div><div id="tabBody"></div>';
+  main.querySelector('.tabs').onclick = (ev) => { const b = ev.target.closest('.chip'); if (b) location.replace('#/' + id + '/' + b.dataset.t); };
+  $('#tabBody').innerHTML = ({ over, people, iraq, meet, brief })[tab](e);
+  window.scrollTo(0, 0);
+}
+const para = (t) => '<div class="para">' + esc(t) + '</div>';
+const list = (arr) => '<ul class="points">' + arr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+const card = (title, html) => '<div class="card">' + (title ? '<h3>' + esc(title) + '</h3>' : '') + html + '</div>';
+const none = (t) => '<div class="empty">' + t + '</div>';
+
+function over(e) {
+  let h = '';
+  if (e.cover) h += '<div class="note">تاريخ الملف: ' + esc(e.cover) + '</div>';
+  if (e.facts.length) h += card('', '<div class="facts">' + e.facts.map(([k, v]) => '<div class="fact' + (v.length > 40 ? ' wide' : '') + '"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>').join('') + '</div>');
+  if (e.conclusion) h += card('الخلاصة', para(e.conclusion));
+  for (const s of e.sections) {
+    h += card(s.title, (s.img ? '<img class="simg" loading="lazy" src="' + s.img + '" alt="">' : '') +
+      s.body.map(([l, t]) => (l ? '<div class="label">' + esc(l) + '</div>' : '') + para(t)).join(''));
+  }
+  return h || none('لا توجد بيانات بعد.');
+}
+function people(e) {
+  if (!e.bios.length) return none('لا توجد شخصيات مدخلة.');
+  return e.bios.map(b => {
+    const rows = [['المنصب الحالي', b.position], ['تاريخ تسنّم المنصب', b.assume], ['المعلومات الشخصية', b.personal], ['الانتماء الحزبي', b.party], ['التحصيل الدراسي', b.education], ['المواقف', b.stances], ['العلاقة مع العراق', b.iraq], ['ملاحظات', b.notes]].filter(r => r[1]);
+    const lists = [['المناصب السابقة', b.positions], ['أبرز الإنجازات', b.awards], ['اللغات', b.languages]].filter(r => r[1] && r[1].length);
+    const more = rows.map(([k, v]) => '<div class="label">' + k + '</div>' + para(v)).join('') + lists.map(([k, v]) => '<div class="label">' + k + '</div>' + list(v)).join('');
+    return '<div class="card"><div class="bio">' + (b.photo ? '<img loading="lazy" src="' + b.photo + '" alt="">' : '<div class="ph">' + (ROLE_ICON[b.role] || '👤') + '</div>') +
+      '<div><span class="badge">' + esc(b.role) + '</span><div class="nm">' + esc(b.name) + '</div><div class="tt">' + esc(b.title) + '</div></div></div>' +
+      (more ? '<details class="more"><summary>التفاصيل</summary>' + more + '</details>' : '') + '</div>';
+  }).join('');
+}
+function statusBadge(s) {
+  const cls = /موقّع|نافذ|سارية|سارٍ/.test(s) ? 'ok' : /تفاوض|جاهز|قيد/.test(s) ? 'wip' : '';
+  return s ? '<span class="badge ' + cls + '">' + esc(s) + '</span>' : '';
+}
+function iraq(e) {
+  let h = '';
+  if (e.level) h += card('مستوى التعاون', lvl(e.level) + ' <span class="note">' + e.level + ' من 4</span>');
+  if (e.coopImg) h += '<img class="simg" loading="lazy" src="' + e.coopImg + '" alt="">';
+  if (e.historyIq) h += card('تاريخ العلاقات مع العراق', para(e.historyIq));
+  if (e.agreements.length) h += card('الاتفاقيات ومذكرات التفاهم', e.agreements.map(a => '<div class="agr"><div class="t">' + esc(a.title) + '</div><div class="m">' + statusBadge(a.status) + (a.date ? '<span>' + esc(a.date) + '</span>' : '') + '</div></div>').join(''));
+  if (e.areas.length) h += card('مجالات التعاون', e.areas.map(a => '<div class="label">' + esc(a.name) + '</div>' + (a.desc ? para(a.desc) : '')).join(''));
+  if (e.com.length) h += card('ما تم إنجازه', list(e.com));
+  if (e.req.length) h += card('المطالب والمتابعات', list(e.req));
+  return h || none('لا توجد بيانات عن العلاقة مع العراق.');
+}
+function meet(e) {
+  let h = '';
+  if (e.obj.length) h += card('أهداف اللقاء', list(e.obj));
+  if (e.topics.length) h += card('مواضيع البحث', e.topics.map((t, i) => '<div class="label">' + (i + 1) + '. ' + esc(t.title) + '</div>' + (t.details ? para(t.details) : '')).join(''));
+  if (e.notes) h += card('ملاحظات', para(e.notes));
+  return h || none('لا توجد مواضيع لقاء مدخلة.');
+}
+function brief(e) {
+  const i = e.ihata; if (!i) return none('لا توجد إحاطة.');
+  return '<div class="letter"><div>' + esc(i.to) + '</div><div>' + esc(i.greeting) + '</div><div class="s">م/ ' + esc(i.subject) + '</div><div class="para" style="color:inherit">' + esc(i.body) + '</div><div style="margin-top:10px">' + esc(i.closing) + '</div><div class="sig">' + esc(i.dir) + '</div></div>';
+}
+
+// ---------------- عرض الصورة بملء الشاشة ----------------
+function closeViewer() { const v = $('#viewer'); if (v) v.remove(); }
+$('#main').addEventListener('click', (ev) => {
+  const img = ev.target.closest('img.simg, .bio img'); if (!img) return;
+  closeViewer();
+  const v = document.createElement('div'); v.id = 'viewer';
+  v.innerHTML = '<img alt=""><button aria-label="إغلاق">×</button>';
+  v.querySelector('img').src = img.src;
+  v.onclick = (e) => { if (e.target.tagName !== 'IMG') closeViewer(); };
+  document.body.appendChild(v);
+});
+window.addEventListener('hashchange', closeViewer);
+
+// ---------------- تصدير PDF ----------------
+let CURRENT = null;
+function exportPdf() {
+  const e = CURRENT; if (!e) return;
+  const meta = INDEX.items.find(i => i.id === e.id) || {};
+  const part = (title, html, first) => '<h2 class="part' + (first ? ' first' : '') + '">' + title + '</h2>' + html;
+  const today = new Date().toLocaleDateString('ar-IQ', { dateStyle:'long' });
+  let h = '<div class="cover">' +
+    '<img class="logo" src="icon.png" alt="">' +
+    '<div class="org">وزارة الداخلية — مديرية التعاون الدولي</div>' +
+    '<h1>' + (meta.region === 'orgs' ? '' : 'ملف ') + esc(e.name) + '</h1>' +
+    (meta.thumb ? '<img class="flag" src="' + meta.thumb + '" alt="">' : '') +
+    '<div class="line"></div>' +
+    (e.cover ? '<div class="date">' + esc(e.cover) + '</div>' : '') +
+    '</div>';
+  h += part('نظرة عامة', over(e), true);
+  h += part('الشخصيات', people(e));
+  h += part('العلاقة مع العراق', iraq(e));
+  h += part('ملف اللقاء', meet(e));
+  if (e.ihata) h += part('الإحاطة', brief(e));
+  h += '<div class="foot">صُدِّر في ' + esc(today) + ' — مديرية التعاون الدولي</div>';
+  const box = $('#print');
+  box.innerHTML = h;
+  box.querySelectorAll('details').forEach(d => d.open = true);
+  const oldTitle = document.title;
+  document.title = (meta.region === 'orgs' ? '' : 'ملف ') + e.name;   // اسم ملف PDF المقترح
+  const done = () => { document.title = oldTitle; box.innerHTML = ''; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  box.querySelectorAll('img[loading]').forEach(i => i.removeAttribute('loading'));   // الصور الكسولة لا تُحمَّل داخل منطقة مخفية
+  const imgs = [...box.querySelectorAll('img')].filter(i => !i.complete);
+  const ready = Promise.all(imgs.map(i => new Promise(r => { i.onload = i.onerror = r; })));
+  Promise.race([ready, new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(() => window.print(), 150));
+}
+$('#pdf').onclick = exportPdf;
+
+// ---------------- البدء ----------------
+(async () => {
+  try { await loadMeta(); } catch {}   // يتحقق من وجود نسخة أحدث من الصفحة قبل أي شيء
+  let saved = null; try { saved = localStorage.getItem('moi_pw'); } catch {}
+  if (saved) {
+    $('#lockMsg').textContent = 'جارٍ فتح الملفات…';
+    try { await unlock(saved, true); $('#lockMsg').textContent = ''; return; }
+    catch (e) { $('#lockMsg').textContent = (e && e.message === 'net') ? 'تعذّر الاتصال. تحقّق من الإنترنت.' : 'تغيّرت كلمة المرور. أدخل الجديدة.'; try { if (!(e && e.message === 'net')) localStorage.removeItem('moi_pw'); } catch {} }
+  }
+})();
+</script>
+</body>
+</html>
